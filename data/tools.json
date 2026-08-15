@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "name": "茶碗",
+    "reading": "ちゃわん",
+    "category": "shared",
+    "image": "chawan.png",
+    "description": "点てたお茶を入れ、客がお茶をいただくための器です。形や色、絵柄なども見どころになります。",
+    "scene": "お茶をいただくとき、拝見するとき"
+  },
+  {
+    "id": 2,
+    "name": "茶筅",
+    "reading": "ちゃせん",
+    "category": "host",
+    "image": "chasen.png",
+    "description": "抹茶と湯を混ぜて、お茶を点てるための竹製の道具です。",
+    "scene": "亭主がお茶を点てるとき"
+  },
+  {
+    "id": 3,
+    "name": "茶杓",
+    "reading": "ちゃしゃく",
+    "category": "host",
+    "image": "chashaku.png",
+    "description": "抹茶を茶器からすくい、茶碗に入れるための細い竹の道具です。",
+    "scene": "亭主が抹茶を茶碗に入れるとき"
+  },
+  {
+    "id": 4,
+    "name": "釜",
+    "reading": "かま",
+    "category": "host",
+    "image": "kama.png",
+    "description": "お茶を点てるための湯を沸かしておく道具です。",
+    "scene": "茶席で湯を用意するとき"
+  },
+  {
+    "id": 5,
+    "name": "茶巾",
+    "reading": "ちゃきん",
+    "category": "host",
+    "image": "chakin.png",
+    "description": "茶碗を清めるために使う白い布です。",
+    "scene": "亭主が茶碗を清めるとき"
+  },
+  {
+    "id": 6,
+    "name": "棗",
+    "reading": "なつめ",
+    "category": "shared",
+    "image": "natsume.png",
+    "description": "薄茶で使う抹茶を入れておく茶器です。塗りや意匠も見どころになります。",
+    "scene": "薄茶を点てるとき、道具を拝見するとき"
+  },
+  {
+    "id": 7,
+    "name": "建水",
+    "reading": "けんすい",
+    "category": "host",
+    "image": "kensui.png",
+    "description": "点前の途中で使った湯や水を捨てるための器です。",
+    "scene": "点前の途中で湯や水を捨てるとき"
+  },
+  {
+    "id": 8,
+    "name": "帛紗",
+    "reading": "ふくさ",
+    "category": "host",
+    "image": "fukusa.png",
+    "description": "茶器や茶杓を清める所作などに使う布です。",
+    "scene": "亭主が道具を清めるとき"
+  },
+  {
+    "id": 9,
+    "name": "蓋置",
+    "reading": "ふたおき",
+    "category": "host",
+    "image": "futaoki.png",
+    "description": "釜の蓋や柄杓を置くために使う小さな道具です。",
+    "scene": "点前で釜の蓋や柄杓を扱うとき"
+  },
+  {
+    "id": 10,
+    "name": "水指",
+    "reading": "みずさし",
+    "category": "host",
+    "image": "mizusashi.png",
+    "description": "点前で使う水を入れておく器です。",
+    "scene": "茶碗や釜に水を使うとき"
+  },
+  {
+    "id": 11,
+    "name": "柄杓",
+    "reading": "ひしゃく",
+    "category": "host",
+    "image": "hishaku.png",
+    "description": "釜や水指から湯や水をくむための竹製の道具です。",
+    "scene": "亭主が湯や水をくむとき"
+  },
+  {
+    "id": 12,
+    "name": "掛け軸",
+    "reading": "かけじく",
+    "category": "room",
+    "image": "kakejiku.png",
+    "description": "床の間に掛けられ、茶席の趣向や亭主の思いを伝える大切なしつらえの一つです。",
+    "scene": "入室後に床の間を拝見するとき"
+  },
+  {
+    "id": 13,
+    "name": "花入",
+    "reading": "はないれ",
+    "category": "room",
+    "image": "hanaire.png",
+    "description": "茶席に飾る花を入れるための器です。",
+    "scene": "床の間の花を拝見するとき"
+  },
+  {
+    "id": 14,
+    "name": "扇子",
+    "reading": "せんす",
+    "category": "guest",
+    "image": "sensu.png",
+    "description": "客が持参する道具の一つです。茶席ではあおぐためではなく、挨拶などの場面で使います。",
+    "scene": "挨拶などをするとき"
+  },
+  {
+    "id": 15,
+    "name": "懐紙",
+    "reading": "かいし",
+    "category": "guest",
+    "image": "kaishi.png",
+    "description": "客が持参する和紙です。お菓子をいただくときなどに使います。",
+    "scene": "お菓子をいただくときなど"
+  },
+  {
+    "id": 16,
+    "name": "黒文字",
+    "reading": "くろもじ",
+    "category": "guest",
+    "image": "kuromoji.png",
+    "description": "主菓子などを切り分けていただくときに使う楊枝です。",
+    "scene": "お菓子をいただくとき"
+  }
+]

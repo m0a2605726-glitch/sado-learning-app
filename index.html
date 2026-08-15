@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>はじめての茶道</title>
+
+    <!-- 授業で扱った「相対パス」でCSSを読み込む -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Vue.jsを読み込む。授業と同じくVueを使ってJSONデータを画面に表示する -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+</head>
+<body>
+    <!-- Vue.jsが操作する範囲。elでこのidを指定する -->
+    <div id="webcd">
+        <header class="site-header">
+            <div>
+                <p class="eyebrow">裏千家茶道・入門</p>
+                <h1>はじめての茶道</h1>
+                <p class="subtitle">作法の前に、「もてなす心」と「受け取る心」を知ろう。</p>
+            </div>
+            <nav class="nav-links" aria-label="ページ内メニュー">
+                <a href="#heart">おもてなし</a>
+                <a href="#tools">道具図鑑</a>
+                <a href="#flow">お茶会の流れ</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="heart" class="hero section-card">
+                <div class="mascot-area">
+                    <img class="mascot" src="img/mascot.png" alt="茶道を案内するマスコット">
+                </div>
+
+                <div class="speech-bubble">
+                    <p class="bubble-label">おもてなしの心得</p>
+                    <h2>作法は、「相手を思う気持ち」を形にしたもの。</h2>
+                    <p>
+                        茶道では、亭主が茶碗や花、掛け軸、お菓子、お茶などを選び、
+                        一つの席をつくります。客もそれをただ受け取るのではなく、
+                        心を向けて味わい、感謝を伝えます。
+                    </p>
+                    <p>
+                        難しい作法を全部覚えることより、まずは
+                        <strong>「もてなす心」と「もてなしを受け取ろうとする心」</strong>
+                        を知るところから始めてみましょう。
+                    </p>
+                </div>
+            </section>
+
+            <section id="tools" class="section-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">道具を知る</p>
+                        <h2>茶道具図鑑</h2>
+                    </div>
+                    <p>ボタンを押すと、用途に合う道具だけを表示します。</p>
+                </div>
+
+                <!-- v-on(@click)で表示したいカテゴリを切り替える -->
+                <div class="filter-buttons" aria-label="道具の絞り込み">
+                    <button
+                        v-for="category in categories"
+                        :key="category.value"
+                        @click="selectedCategory = category.value"
+                        :class="{ active: selectedCategory === category.value }">
+                        {{ category.label }}
+                    </button>
+                </div>
+
+                <div v-if="loadingTools" class="status">道具データを読み込んでいます...</div>
+                <div v-if="toolError" class="status error">{{ toolError }}</div>
+
+                <div class="tool-grid" v-if="!loadingTools && !toolError">
+                    <!--
+                        v-for：tools配列の中身の数だけカードを作る
+                        v-if：選択したカテゴリに合うカードだけ表示する
+                    -->
+                    <article
+                        class="tool-card"
+                        v-for="tool in tools"
+                        :key="tool.id"
+                        v-if="selectedCategory === 'all' || tool.category === selectedCategory">
+
+                        <img :src="'img/' + tool.image" :alt="tool.name + 'のイラスト'">
+
+                        <div class="tool-card-body">
+                            <p class="tool-category">{{ categoryName(tool.category) }}</p>
+                            <h3>{{ tool.name }} <span>（{{ tool.reading }}）</span></h3>
+                            <p>{{ tool.description }}</p>
+                            <p class="scene"><strong>使う場面：</strong>{{ tool.scene }}</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="flow" class="section-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">順番を知る</p>
+                        <h2>客として見る、お茶会の流れ</h2>
+                    </div>
+                    <p>最初は「何をするか」より、「何を受け取る場面か」に注目してみよう。</p>
+                </div>
+
+                <div v-if="loadingSteps" class="status">流れのデータを読み込んでいます...</div>
+                <div v-if="stepError" class="status error">{{ stepError }}</div>
+
+                <ol class="flow-list" v-if="!loadingSteps && !stepError">
+                    <li v-for="step in steps" :key="step.order" class="flow-item">
+                        <div class="step-number">{{ step.order }}</div>
+
+                        <div>
+                            <h3>{{ step.title }}</h3>
+                            <p>{{ step.action }}</p>
+                            <p class="meaning"><strong>ここで大切なこと：</strong>{{ step.meaning }}</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="mini-message section-card">
+                <img src="img/mascot.png" alt="マスコット" class="mini-mascot">
+                <div class="small-bubble">
+                    「どうしてこんな作法があるんだろう？」と思ったら、
+                    相手への気遣いや、その場を味わうための工夫を探してみてね！
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>はじめての茶道</p>
+        </footer>
+    </div>
+
+    <script>
+        // Vue.jsを開始する
+        var vue = new Vue({
+            // id="webcd" の要素をVue.jsが操作する
+            el: '#webcd',
+
+            // 画面で使うデータ
+            data: {
+                tools: [],
+                steps: [],
+                selectedCategory: 'all',
+                loadingTools: true,
+                loadingSteps: true,
+                toolError: '',
+                stepError: '',
+
+                // 表示用のカテゴリ名。
+                // valueはJSONのcategoryと同じ値
+                categories: [
+                    { value: 'all', label: 'すべて' },
+                    { value: 'host', label: '亭主が使う道具' },
+                    { value: 'guest', label: '客が使う道具' },
+                    { value: 'shared', label: '茶席で拝見する道具' },
+                    { value: 'room', label: '茶室のしつらえ' }
+                ]
+            },
+
+            // ページが開かれたときに実行されるVue.jsのライフサイクル
+            created: function () {
+                this.getTools();
+                this.getSteps();
+            },
+
+            methods: {
+                // 外部JSONから茶道具データを取得する
+                getTools: function () {
+                    var self = this;
+
+                    fetch('data/tools.json')
+                        .then(function (response) {
+                            if (!response.ok) {
+                                throw new Error('tools.jsonを読み込めませんでした');
+                            }
+                            return response.json();
+                        })
+                        .then(function (data) {
+                            self.tools = data;
+                            self.loadingTools = false;
+                        })
+                        .catch(function (error) {
+                            self.toolError = '道具データの読み込みに失敗しました。Live Serverで開いてください。';
+                            self.loadingTools = false;
+                            console.error(error);
+                        });
+                },
+
+                // 外部JSONからお茶会の流れを取得する
+                getSteps: function () {
+                    var self = this;
+                    fetch('data/steps.json')
+                        .then(function (response) {
+                            if (!response.ok) {
+                                throw new Error('steps.jsonを読み込めませんでした');
+                            }
+                            return response.json();
+                        })
+                        .then(function (data) {
+                            self.steps = data;
+                            self.loadingSteps = false;
+                        })
+                        .catch(function (error) {
+                            self.stepError = '流れのデータの読み込みに失敗しました。Live Serverで開いてください。';
+                            self.loadingSteps = false;
+                            console.error(error);
+                        });
+                },
+
+                // JSON内部では英語の値を使い、画面では日本語名を表示する
+                categoryName: function (value) {
+                    var category = this.categories.find(function (item) {
+                        return item.value === value;
+                    });
+                    return category ? category.label : value;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
